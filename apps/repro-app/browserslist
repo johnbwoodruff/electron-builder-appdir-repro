@@ -1,0 +1,11 @@
+# This file is used by autoprefixer to adjust CSS to support the specified browsers
+
+# Since this is an Electron app, we only need to support the Chrome version bundled with Electron
+
+# For additional information regarding the format and rule options, please see:
+
+# https://github.com/browserslist/browserslist#queries
+
+# Target modern Chrome versions used by recent Electron releases
+
+chrome >= 120

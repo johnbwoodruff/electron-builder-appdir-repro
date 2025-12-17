@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "typeRoots": ["node_modules/@types"]
+  },
+  "extends": "./tsconfig.base.json"
+}

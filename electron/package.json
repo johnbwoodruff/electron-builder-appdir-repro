@@ -1,0 +1,20 @@
+{
+  "name": "minimum-repro",
+  "productName": "Minimum Repro",
+  "description": "Minimal reproduction to show electron-builder appDir issue",
+  "version": "1.0.0",
+  "main": "main.js",
+  "license": "See LICENSE",
+  "type": "module",
+  "author": {
+    "name": "John Doe",
+    "email": "test@example.com"
+  },
+  "private": true,
+  "dependencies": {
+    "reflect-metadata": "^0.1.13"
+  },
+  "devDependencies": {
+    "electron": "^39.2.4"
+  }
+}

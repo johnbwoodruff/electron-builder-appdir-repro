@@ -1,0 +1,13 @@
+{
+  "fill" : {
+    "solid" : "display-p3:0.73885,0.97949,0.40901,1.00000"
+  },
+  "groups" : [
+
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "macOS"
+    ]
+  }
+}

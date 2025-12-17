@@ -1,0 +1,99 @@
+{
+  "name": "repro-app",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/repro-app/src",
+  "projectType": "application",
+  "prefix": "app",
+  "tags": [],
+  "generators": {
+    "@schematics/angular:component": {
+      "styleext": "scss"
+    }
+  },
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:browser",
+      "options": {
+        "outputPath": "dist/apps/repro-app",
+        "index": "apps/repro-app/src/index.html",
+        "main": "apps/repro-app/src/main.ts",
+        "polyfills": "apps/repro-app/src/polyfills.ts",
+        "tsConfig": "apps/repro-app/tsconfig.app.json",
+        "assets": [
+          "apps/repro-app/src/favicon.ico",
+          "apps/repro-app/src/assets"
+        ],
+        "styles": [
+          "apps/repro-app/src/styles.scss"
+        ],
+        "scripts": [],
+        "vendorChunk": true,
+        "extractLicenses": false,
+        "buildOptimizer": false,
+        "sourceMap": true,
+        "optimization": false,
+        "namedChunks": true
+      },
+      "configurations": {
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/repro-app/src/environments/environment.ts",
+              "with": "apps/repro-app/src/environments/environment.prod.ts"
+            }
+          ],
+          "optimization": true,
+          "outputHashing": "all",
+          "sourceMap": false,
+          "namedChunks": false,
+          "aot": true,
+          "extractLicenses": true,
+          "vendorChunk": false,
+          "buildOptimizer": true,
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "5mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "10kb"
+            }
+          ]
+        },
+        "development": {}
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{options.outputPath}"
+      ]
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "options": {
+        "port": 4333,
+        "buildTarget": "repro-app:build"
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "repro-app:build:production"
+        },
+        "development": {
+          "buildTarget": "repro-app:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "continuous": true
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "repro-app:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

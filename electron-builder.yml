@@ -1,0 +1,32 @@
+appId: "app.my-app"
+copyright: "Copyright © John Doe"
+artifactName: "MinimumRepro-${os}.${ext}"
+mac:
+  category: "public.app-category.productivity"
+  identity: null
+  icon: "./build/icon.icon"
+  target:
+    - target: dmg
+      arch:
+        - universal
+    - target: zip
+dmg:
+  iconSize: 88
+  iconTextSize: 15
+  icon: "./build/icon.icns"
+  title: "Install ${productName}"
+  window:
+    width: 540
+    height: 440
+  contents:
+    - type: file
+      x: 130
+      y: 195
+    - type: link
+      path: /Applications
+      x: 410
+      y: 195
+directories:
+  output: "release"
+  app: "dist/apps/repro-app"
+  buildResources: "build"
